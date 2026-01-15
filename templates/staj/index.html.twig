@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Witcher Stables</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f0f0; padding: 20px; }
+        .karta { 
+            background: white; 
+            border: 1px solid #ccc; 
+            padding: 20px; 
+            margin-bottom: 15px; 
+            border-radius: 8px;
+            max-width: 400px;
+        }
+        .btn {
+            background-color: #d35400;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        h1 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <h1> Zaklínačská Půjčovna Koní </h1>
+
+    {# Smyčka, která projde všechny koně, co poslal Controller #}
+    {% for kun in kone %}
+        <div class="karta">
+            <h2>{{ kun.jmeno }} {% if kun.jeKlepna %}(Legendární){% endif %}</h2>
+            <p><strong>Cena:</strong> {{ kun.cenaZaDen }} Oremů / den</p>
+            <p><strong>Věk:</strong> {{ kun.datumNarozeni|date('Y') }} (narozen)</p>
+            
+            {# Tlačítko, které vede na route 'app_objednat' s ID koně #}
+            <a href="{{ path('app_objednat', {id: kun.id}) }}" class="btn">
+                Půjčit tohoto koně
+            </a>
+        </div>
+    {% else %}
+        <p>Stáj je prázdná. <a href="/setup">Přidej koně zde!</a></p>
+    {% endfor %}
+</body>
+</html>
